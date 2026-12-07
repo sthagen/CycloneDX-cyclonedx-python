@@ -2,6 +2,58 @@
 
 <!-- version list -->
 
+## v9.0.2 (2026-12-01)
+
+### Bug Fixes
+
+- Use PEP 503 normalized names in Simple API distribution URLs
+  ([#1158](https://github.com/CycloneDX/cyclonedx-python/pull/1158),
+  [`f0fec26`](https://github.com/CycloneDX/cyclonedx-python/commit/f0fec26040173e15ee98890b943523afd8144a5c))
+
+
+## v9.0.1 (2026-11-30)
+
+### Bug Fixes
+
+- Redact any credentials from `https?://` URLs
+  ([#1155](https://github.com/CycloneDX/cyclonedx-python/pull/1155),
+  [`bfd3142`](https://github.com/CycloneDX/cyclonedx-python/commit/bfd31426c1042db60597b3ce27bd1ae56a61dbf9))
+
+- **pipenv**: Strip `===` operator from locked versions
+  ([#1156](https://github.com/CycloneDX/cyclonedx-python/pull/1156),
+  [`defa9e1`](https://github.com/CycloneDX/cyclonedx-python/commit/defa9e193a82b25c31b8b30ac269740305fe42d5))
+
+
+## v9.0.0 (2026-11-19)
+
+### Features
+
+- **environment**: Add Python runtime component
+  ([#1146](https://github.com/CycloneDX/cyclonedx-python/pull/1146),
+  [`ee6dc7a`](https://github.com/CycloneDX/cyclonedx-python/commit/ee6dc7a4a2a56ba145d6d833e26b1bf65bfd597c))
+
+
+## v8.0.1 (2026-11-04)
+
+
+## v8.0.0 (2026-11-04)
+
+### Features
+
+- **environment**: With `-E`/`-S` and no `<python>`, probe the current interpreter
+  ([#1134](https://github.com/CycloneDX/cyclonedx-python/pull/1134),
+  [`72619e9`](https://github.com/CycloneDX/cyclonedx-python/commit/72619e90305a4ec593abb4b3bde92ede16f733d2))
+
+
+## v7.6.0 (2026-10-28)
+
+### Features
+
+- **environment**: Add option -E to ignore parent PYTHON* env vars
+  ([#1106](https://github.com/CycloneDX/cyclonedx-python/pull/1106),
+  [`87fc286`](https://github.com/CycloneDX/cyclonedx-python/commit/87fc286523bd291b7f3f8b5b09b8dd0db478729f))
+
+
 ## v7.5.0 (2026-09-29)
 
 ### Features

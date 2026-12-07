@@ -172,7 +172,8 @@ class PipenvBB(BomBuilder):
                         bom_ref=f'{package_name}{package_data.get("version", "")}',
                         type=ComponentType.LIBRARY,
                         name=package_name,
-                        version=package_data['version'][2:] if 'version' in package_data else None,
+                        # strip the `==` or `===` (PEP 440 arbitrary equality) pin operator
+                        version=package_data['version'].lstrip('=') if 'version' in package_data else None,
                         external_references=self.__make_extrefs(package_name, package_data, source_urls),
                     )
                     component.purl = PackageURL(
@@ -259,13 +260,13 @@ class PipenvBB(BomBuilder):
                 yield ExternalReference(
                     comment=f'from explicit index: {data["index"]}',
                     type=ExternalReferenceType.DISTRIBUTION,
-                    url=XsUri(f'{source_urls[data["index"]]}/{name}/'),
+                    url=XsUri(f'{source_urls[data["index"]]}/{normalize_packagename(name)}/'),
                     hashes=hashes)
             else:
                 yield ExternalReference(
                     comment='from implicit index: pypi',
                     type=ExternalReferenceType.DISTRIBUTION,
-                    url=XsUri(f'{source_urls["pypi"]}/{name}/'),
+                    url=XsUri(f'{source_urls["pypi"]}/{normalize_packagename(name)}/'),
                     hashes=hashes)
         except (InvalidUriException, UnknownHashTypeException, KeyError) as error:  # pragma: nocover
             self._logger.debug('skipped dist-extRef for: %r', name, exc_info=error)
